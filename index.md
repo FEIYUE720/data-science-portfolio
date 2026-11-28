@@ -9,11 +9,18 @@ Data science master's student at the University of Macau (CISC7204). I build ana
 a real question, run end to end from public data, and end in figures that say something specific rather
 than decorate a page.
 
-## Featured project — *Breathing Unequal*
+## Semester project — electric-vehicle range (King County, WA)
+
+My semester project asks how model year, make and vehicle type (BEV/PHEV) shape electric range in King
+County, Washington, using the state's official EV registration data, and whether an interpretable
+regression can predict range from those features. The analysis is still being finalised and will be
+published here as its own repository.
+
+## Assignment 02 pair project — *Breathing Unequal*
 
 **Has New York City's air-quality improvement reached every neighbourhood?** Fifteen years of PM2.5
-across the city's 59 community districts, 2009–2024. This was my CISC7204 semester project, built with a
-partner, and it is the piece of work I would show first.
+across the city's 59 community districts, 2009–2024. This was the pair project for Assignment 02, built
+with a partner, and it is the piece of work I would show first for visualisation.
 
 The question: did the 59 districts *converge* as the city got cleaner, and is the variation that remains
 explained by traffic and co-pollutants rather than by borough identity?
