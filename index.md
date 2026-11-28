@@ -79,7 +79,7 @@ confounded with island.
 ## About
 
 Fei Yue (费越) · MC662131 · MSc Data Science, University of Macau
-GitHub: [@FEIYUE720](https://github.com/FEIYUE720) · Email: mc66213@um.edu.mo
+GitHub: [@FEIYUE720](https://github.com/FEIYUE720)
 
 Coursework in this portfolio was developed with assistance from Doubao (LLM); all code was executed and
 all results verified before publication.
