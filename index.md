@@ -9,12 +9,47 @@ Data science master's student at the University of Macau (CISC7204). I build ana
 a real question, run end to end from public data, and end in figures that say something specific rather
 than decorate a page.
 
-## Semester project — electric-vehicle range (King County, WA)
+## Semester project — *Is hotter weather really worse for ozone?* Hong Kong, 2020–2024
 
-My semester project asks how model year, make and vehicle type (BEV/PHEV) shape electric range in King
-County, Washington, using the state's official EV registration data, and whether an interpretable
-regression can predict range from those features. The analysis is still being finalised and will be
-published here as its own repository.
+**Does daily maximum temperature raise ozone in Hong Kong — and is that association nonlinear and
+season-dependent?** A CISC7204 team project (Class F, Team 01) that took the familiar claim "hot air is
+bad air" and tested it against five years of official daily data. My role on the six-person team was
+scribe: slide narrative, meeting minutes and the version log.
+
+**Data and method.** Two open sources, inner-joined on date: daily maximum temperature (CLMMAXT, HKO
+station) from the Hong Kong Observatory, and O₃, NO₂ and PM series from the EPD multi-station air-quality
+network. The merged 2020–2024 daily panel had 0% missing values after the join. Analysis ran in pandas
+and statsmodels: station-level plus city-average series, missingness audit, seasonal stratification as
+the primary evidence, 0–3-day lag correlations, a `pygam` GAM, a Mann–Whitney U test and a Folium map.
+
+![Monthly mean of daily maximum temperature against city-average ozone](images/ozone_temp_monthly.png)
+
+**What the data show**
+
+- The headline correlation is **weakly negative, not positive: r = −0.16** between daily maximum
+  temperature and city-average O₃. On average, hotter days are not higher-ozone days.
+- **Heatwave days (>33 °C) are not ozone days.** O₃ on those days sits *below* normal days
+  (Mann–Whitney U, p = 3.77 × 10⁻⁹), so extreme heat alone does not lift ozone.
+- **Season is the culprit.** Summer has the highest temperatures but the *lowest* O₃ (mean 5.2% of all
+  exceedance days, against 40.6% in autumn and 32.4% in spring); spring and autumn carry the peaks.
+- **The slope flips by season.** Spring is clearly negative, summer is flat, autumn and winter are
+  positive — a single pooled "hotter → more ozone" slope is an artefact of ignoring season.
+- **Lagged heat behaves differently by season.** 0–3-day lagged temperature correlates negatively in
+  spring, weakly in summer and autumn, and most strongly positive in winter (Lag-1 and Lag-2).
+- **The relationship is an inverted U.** The unadjusted GAM peaks near **25.2 °C** (predicted O₃ ≈ 65
+  µg/m³) and then declines; the reversal is discussed through NOx titration, with NO₂ as a proxy.
+
+![Seasonal temperature–ozone correlation at lags 0–3; the sign changes by season](images/ozone_seasonal_lag.png)
+
+![Share of ozone exceedance days (>70 µg/m³) by season — autumn 40.6%, summer 5.2%](images/ozone_exceedance.png)
+
+**What I would not claim.** Everything here is an association, not causation: the GAM is unadjusted and
+reported without uncertainty bands, and wind speed, humidity, rainfall and boundary-layer height are
+missing covariates. Station missingness and daily aggregation (which hides hourly peaks) are documented
+limitations, and the report keeps "association" language throughout.
+
+**Repository:** code, notebook and cleaned data are being finalised and will be published here as their
+own repository before the course submission on 5 December 2026.
 
 ## Assignment 02 pair project — *Breathing Unequal*
 
@@ -75,8 +110,9 @@ confounded with island.
 
 - **Data handling:** pandas, NumPy — reshaping long government tables into analysis panels, joins on
   derived keys, population weighting, missing-data decisions written down as code.
-- **Statistics:** dispersion and correlation measures, simple regression, classification evaluated against
-  a baseline, with limitations stated rather than hidden.
+- **Statistics:** seasonal stratification, lag correlation, a `pygam` GAM for a nonlinear relationship,
+  Mann–Whitney U testing, dispersion and correlation measures, regression and classification evaluated
+  against a baseline — with limitations stated rather than hidden.
 - **Visualisation:** Matplotlib, Seaborn, Folium and Plotly Dash, including a fixed-palette design system,
   small multiples, paired charts and finding-based captions.
 - **Reproducibility:** notebooks that run end to end from local data, `requirements.txt`, download scripts,
