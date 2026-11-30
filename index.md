@@ -48,8 +48,7 @@ reported without uncertainty bands, and wind speed, humidity, rainfall and bound
 missing covariates. Station missingness and daily aggregation (which hides hourly peaks) are documented
 limitations, and the report keeps "association" language throughout.
 
-**Repository:** code, notebook and cleaned data are being finalised and will be published here as their
-own repository before the course submission on 5 December 2026.
+**Repository:** [github.com/FEIYUE720/cisc7204-Class_F-Team_01-FinalProject](https://github.com/FEIYUE720/cisc7204-Class_F-Team_01-FinalProject) — executed notebook, cleaned data and all 11 result figures. The team's shared repository (minutes, proposal, slides and video) is at [cheng-zhaoyi/cisc7204-Class_F--Team_01](https://github.com/cheng-zhaoyi/cisc7204-Class_F--Team_01).
 
 ## Course assignments
 
